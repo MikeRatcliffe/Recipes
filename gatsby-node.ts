@@ -1,5 +1,5 @@
 import slug from "slug";
-import { sortPosts } from "./src/utils/utilityFunctions";
+import { sortPosts, sortTags } from "./src/utils/utilityFunctions";
 import * as path from "path";
 import { createFilePath } from "gatsby-source-filesystem";
 import type { GatsbyNode } from "gatsby";
@@ -71,18 +71,7 @@ export const createPages: GatsbyNode["createPages"] = async ({
   }
 
   // Create pages for each tag
-  const tags = result.data.tags.group.sort((a, b) => {
-    const aLower = a.tag.toLowerCase();
-    const bLower = b.tag.toLowerCase();
-
-    if (aLower > bLower) {
-      return 1;
-    }
-    if (aLower < bLower) {
-      return -1;
-    }
-    return 0;
-  });
+  const tags = sortTags(result.data.tags.group);
 
   {
     tags.map(({ tag, totalCount }) => {

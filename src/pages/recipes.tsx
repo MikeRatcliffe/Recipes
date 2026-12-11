@@ -5,7 +5,7 @@ import Layout from "../components/Layout";
 import Seo from "../components/Seo";
 import { Row, Col } from "react-bootstrap";
 import RecipeCard from "../components/RecipeCard";
-import { sortPosts } from "../utils/utilityFunctions";
+import { sortPosts, sortTags } from "../utils/utilityFunctions";
 import slug from "slug";
 
 const AllRecipes = ({ data }: GraphQL.results) => {
@@ -14,7 +14,7 @@ const AllRecipes = ({ data }: GraphQL.results) => {
   }
 
   const posts = sortPosts(data.allMarkdownRemark.edges);
-  const tags = data.tags.group.sort();
+  const tags = sortTags(data.tags.group);
 
   return (
     <Layout className="recipe-list-page">

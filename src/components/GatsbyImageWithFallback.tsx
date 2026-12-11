@@ -19,13 +19,14 @@ const GatsbyImageWithFallback = ({
     }
   `);
 
-  if (!image) {
+  const imageData =
+    image?.childImageSharp?.gatsbyImageData ??
+    data.imageNotFound?.childImageSharp?.gatsbyImageData;
+
+  if (!imageData) {
     console.error(`Image missing or invalid in ${alt}`);
     return null;
   }
-
-  const imageData = (image || data.imageNotFound).childImageSharp
-    .gatsbyImageData;
 
   return (
     <GatsbyImage {...props} image={imageData} alt={alt} className={className} />

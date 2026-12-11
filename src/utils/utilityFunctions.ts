@@ -56,6 +56,23 @@ export const sortPosts = function (
   return posts;
 };
 
+export const sortTags = function (
+  tags: ITagTotalCount[]
+): ITagTotalCount[] {
+  return [...tags].sort((a, b) => {
+    const aLower = (a.tag || "").toLowerCase();
+    const bLower = (b.tag || "").toLowerCase();
+
+    if (aLower > bLower) {
+      return 1;
+    }
+    if (aLower < bLower) {
+      return -1;
+    }
+    return 0;
+  });
+};
+
 export const extractRecipeData = function (htmlString: string): IRecipeData {
   const data: IRecipeData = {
     body: "",

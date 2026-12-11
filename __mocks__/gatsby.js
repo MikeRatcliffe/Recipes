@@ -41,11 +41,7 @@ module.exports = {
           twitterUsername: `@ratcliffe_mike`,
         },
       },
-      imageNotFound: {
-        childImageSharp: {
-          gatsbyImageData: {},
-        },
-      },
+      imageNotFound: module.exports.mockData.imageNotFound,
     };
   }),
   mockData: {

@@ -1,5 +1,5 @@
 import "@testing-library/jest-dom";
-import { extractRecipeData } from "../../utils/utilityFunctions";
+import { extractRecipeData, sortTags } from "../../utils/utilityFunctions";
 
 describe("Utility functions", () => {
   beforeEach(() => {
@@ -33,5 +33,26 @@ describe("Utility functions", () => {
     expect(notesPlain).toEqual("mock notes");
     expect(basedOnLink).toEqual("");
     expect(basedOnText).toEqual("Mocked based on text");
+  });
+
+  it("sortTags() sorts tags case-insensitively", async () => {
+    const tags = [
+      { tag: "beef", totalCount: 2 },
+      { tag: "Apple", totalCount: 1 },
+      { tag: "chicken", totalCount: 3 },
+    ];
+
+    const sorted = sortTags(tags);
+
+    expect(sorted.map(({ tag }) => tag)).toEqual([
+      "Apple",
+      "beef",
+      "chicken",
+    ]);
+    expect(tags.map(({ tag }) => tag)).toEqual([
+      "beef",
+      "Apple",
+      "chicken",
+    ]);
   });
 });

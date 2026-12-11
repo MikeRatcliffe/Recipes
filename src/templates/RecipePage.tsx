@@ -29,9 +29,9 @@ const RecipePageTemplate = ({ data, pageContext }: IAppendixRecipePage) => {
     }
   };
 
-  if (post.frontmatter.tags) {
-    post.frontmatter.tags.sort();
-  }
+  const tags = post.frontmatter.tags
+    ? [...post.frontmatter.tags].sort()
+    : null;
 
   return (
     <Layout className="recipe-page">
@@ -57,13 +57,13 @@ const RecipePageTemplate = ({ data, pageContext }: IAppendixRecipePage) => {
                 {recipeData.description}
               </p>
 
-              {post.frontmatter.tags ? (
+              {tags ? (
                 <div id="recipe-actions" className="text-center">
                   <ul className="list-unstyled list-inline recipe-tag-list">
                     <li className="list-inline-item tags-title">
                       <small>Tags:</small>
                     </li>
-                    {post.frontmatter.tags.map((tag) => (
+                    {tags.map((tag) => (
                       <li key={tag} className="list-inline-item tag">
                         <Link
                           to={`/tags/${slug(tag)}`}
@@ -205,7 +205,10 @@ export const Head = ({
       description={recipeData.description}
       ingredients={recipeData.ingredientsArray}
       isRecipe={true}
-      image={(post.frontmatter.recipe_img || data.imageNotFound).publicURL}
+      image={
+        post.frontmatter.recipe_img?.publicURL ??
+        data.imageNotFound?.publicURL
+      }
       steps={steps}
       notes={recipeData.notesPlain}
       pathname={location.pathname}

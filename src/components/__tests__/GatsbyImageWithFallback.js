@@ -18,10 +18,12 @@ describe("GatsbyImageWithFallback component", () => {
     console.error.mockRestore();
   });
 
-  it("no image passed", async () => {
-    const { container } = render(<GatsbyImageWithFallback />);
+  it("no image passed renders fallback", async () => {
+    const { imageNotFound } = mockData;
 
-    expect(container.outerHTML).toEqual("<div></div>");
+    render(<GatsbyImageWithFallback />);
+
+    await checkImage({ role: "img", image: imageNotFound, title: "" });
   });
 
   it("image attributes are correct", async () => {
